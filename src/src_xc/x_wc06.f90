@@ -38,7 +38,7 @@ fxwc=1.d0+kappa-kappa/p0
 ! exchange energy density
 ex=exu*fxwc
 t1=b+dmu*(1.d0-s2)*es2+2.d0*c*s2/t0
-t2=dmu*s*(s2-2.d0)*es2+2.d0*c/t0-4.d0*(c**2)*s4/(t0**2)
+t2=dmu*s*(s2-2.d0)*es2+2.d0*c*s/t0-4.d0*(c**2)*s4*s/(t0**2)
 t3=1.d0/(p0**2)
 fs=2.d0*t1*t3
 fss=t3*(4.d0*t2-8.d0*s*(t1**2)/(kappa*p0))
