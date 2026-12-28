@@ -157,9 +157,16 @@ Subroutine c_acpbe (beta, rs, z, tpbe, uu, vv, ww, ec, vcup, vcdn)
       fact3 = 2.d0 * b * q5 * q9 + delt * fact2
       htt = 4.d0 * beta * g3 * t * (2.d0*b/q8-(q9*fact3/q8)/q8)
 ! start modified potential for acPBE
-      htt = p*(1.d0+tpbe*q)*(1.d0+tpbe*q)*htt + &
-     & psqrt*(q*(2.d0+tpbe*q)+tpbe*dq)*ht
-      ht = psqrt*(1.d0+tpbe*q)*ht
+! with t = tpbe*psqrt, dt/dtpbe = psqrt*(1+tpbe*q). As in PBE, ht and hzt
+! are derivatives with respect to t divided by t, htt is d(ht)/dt and
+! hrst holds a factor t**2. All are changed here from t to tpbe.
+      htt = p*psqrt*(1.d0+tpbe*q)*(1.d0+tpbe*q)*htt + &
+     & p*(q*(3.d0+2.d0*tpbe*q)+tpbe*dq)*ht
+      ht = p*(1.d0+tpbe*q)*ht
+      hzt = p*(1.d0+tpbe*q)*hzt
+      hrst = (1.d0+tpbe*q)*hrst
+      t = tpbe
+      t2 = t * t
 ! end modified potential for acPBE
       comm = h + hrs + hrst + t2 * ht / 6.d0 + 7.d0 * t2 * t * htt / &
      & 6.d0
